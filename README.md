@@ -1,66 +1,69 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Warung Digital Pidie
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Marketplace untuk mempertemukan pembeli dengan UMKM lokal Kabupaten Pidie.
 
-## About Laravel
+## Dokumen proyek
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- [Analisis kebutuhan dan SRS](./Analisis_Kebutuhan.md)
+- [Desain UI/UX, wireframe, mockup, dan prototype](./Desain_UI_UX.md)
+- [Diagram sistem](./DOKUMENTASI_DIAGRAM.md)
+- [Source code, database SQL, dan repository](./PENGEMBANGAN_APLIKASI.md)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Menjalankan secara lokal
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Prasyarat: PHP 8.1+, Composer, Node.js, dan MySQL (atau SQLite untuk pengembangan cepat).
 
-## Learning Laravel
+```bash
+composer install
+copy .env.example .env
+php artisan key:generate
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Untuk MySQL/XAMPP, buat database `warung_digital_pidie` lalu ubah koneksi di `.env`:
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=warung_digital_pidie
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Migrasikan dan isi katalog contoh, kemudian jalankan aplikasi:
 
-## Laravel Sponsors
+```bash
+php artisan migrate --seed
+php artisan storage:link
+npm install
+npm run build
+php artisan serve
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Buka `http://127.0.0.1:8000`. Gambar katalog contoh memakai URL gambar eksternal; unggahan produk penjual disimpan di `storage/app/public`.
+Isi `WDP_CONTACT_EMAIL`, `WDP_CONTACT_WHATSAPP`, `WDP_INSTAGRAM_URL`, dan `WDP_FACEBOOK_URL` di `.env` untuk mengaktifkan tautan kontak dan media sosial pada footer.
 
-### Premium Partners
+## Akun demo lokal
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+Seeder membuat akun demo dengan kata sandi `password`:
 
-## Contributing
+- Admin: `admin@warungpidie.test`
+- Penjual: `umkm@warungpidie.test`
+- Pembeli: `pembeli@warungpidie.test`
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Akun pembeli dapat dibuat dari halaman Daftar. Jangan gunakan akun demo atau kata sandi tersebut di server publik.
 
-## Code of Conduct
+## Fitur saat ini
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- Halaman beranda, katalog dengan pencarian/filter/pengurutan/paginasi, detail produk, dan halaman toko.
+- Registrasi pembeli/penjual, login, logout, serta dashboard berdasarkan peran.
+- Akun pembeli mencakup profil/foto, perubahan dan reset kata sandi, alamat utama, statistik, filter pesanan, pembatalan pesanan yang belum diproses, serta konfirmasi pesanan diterima.
+- Penjual dapat membuat toko dan melakukan CRUD produk termasuk unggah gambar.
+- Keranjang tersimpan per pengguna; checkout memvalidasi dan mengunci stok, membuat pesanan serta catatan pembayaran, dan menyimpan alamat pengiriman.
+- Pembeli dapat menyimpan favorit dan mengulas produk setelah pesanan berstatus selesai.
+- Penjual dapat memperbarui pemenuhan produknya; admin dapat mengelola pengguna, katalog, kategori, toko, pesanan, ulasan, dan status pembayaran.
+- Seeder berisi kategori, toko, dan produk contoh; menambahkan alamat contoh pada akun pembeli yang sudah ada, dan tidak membuat transaksi fiktif.
 
-## Security Vulnerabilities
+Reset kata sandi mengirim email melalui konfigurasi mail Laravel. Atur kredensial mail di `.env` untuk mengaktifkan pengiriman di lingkungan operasional.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Pembayaran transfer dan dompet digital dicatat untuk konfirmasi manual; gerbang pembayaran dan integrasi jasa kurir eksternal belum tersedia.
