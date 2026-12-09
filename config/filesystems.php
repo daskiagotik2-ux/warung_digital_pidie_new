@@ -15,6 +15,9 @@ return [
 
     'default' => env('FILESYSTEM_DISK', 'local'),
 
+    'upload_disk' => env('UPLOAD_DISK', env('PRODUCT_IMAGE_DISK', 'public')),
+    'product_image_disk' => env('UPLOAD_DISK', env('PRODUCT_IMAGE_DISK', 'public')),
+
     /*
     |--------------------------------------------------------------------------
     | Filesystem Disks
@@ -39,9 +42,9 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => env('APP_URL').'/storage',
+            'url' => '/storage',
             'visibility' => 'public',
-            'throw' => false,
+            'throw' => true,
         ],
 
         's3' => [
@@ -53,7 +56,8 @@ return [
             'url' => env('AWS_URL'),
             'endpoint' => env('AWS_ENDPOINT'),
             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
-            'throw' => false,
+            'visibility' => env('AWS_DEFAULT_VISIBILITY', 'public'),
+            'throw' => true,
         ],
 
     ],
